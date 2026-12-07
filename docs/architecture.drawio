@@ -16,7 +16,7 @@
         <mxCell id="pub" value="Public Subnets (10.0.1.0/24 | 10.0.2.0/24)" style="rounded=1;fillColor=#EBF8E8;strokeColor=#248814;verticalAlign=top;fontStyle=1;fontColor=#1D6B0F;" vertex="1" parent="vpc">
           <mxGeometry x="30" y="75" width="520" height="140" as="geometry"/>
         </mxCell>
-        <mxCell id="alb" value="ALB" style="shape=mxgraph.aws4.application_load_balancer;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="pub">
+        <mxCell id="alb" value="ALB (Multi-AZ)" style="shape=mxgraph.aws4.application_load_balancer;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="pub">
           <mxGeometry x="105" y="45" width="50" height="50" as="geometry"/>
         </mxCell>
         <mxCell id="nat" value="NAT Gateway" style="shape=mxgraph.aws4.nat_gateway;fillColor=#8C4FFF;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="pub">
@@ -64,13 +64,29 @@
         <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#232F3E;" edge="1" parent="vpc" source="igw" target="alb">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e3" value="80/3000" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#147EBA;" edge="1" parent="vpc" source="alb" target="ecs1">
+        <mxCell id="e3a" value="Port 80/3000" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#147EBA;" edge="1" parent="vpc" source="alb" target="ecs1">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e4" value="5432" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#D13212;" edge="1" parent="vpc" source="ecs1" target="rds1">
+        <mxCell id="e3b" value="Load Balance" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#147EBA;" edge="1" parent="vpc" source="alb" target="ecs2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="240"/>
+              <mxPoint x="360" y="240"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4a" value="Port 5432" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#D13212;" edge="1" parent="vpc" source="ecs1" target="rds1">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e5" value="Outbound Egress (AZ-a &amp; AZ-b)" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeWidth=1.5;strokeColor=#248814;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="vpc" source="priv" target="nat">
+        <mxCell id="e4b" value="Port 5432" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#D13212;" edge="1" parent="vpc" source="ecs2" target="rds1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="435"/>
+              <mxPoint x="160" y="435"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="Outbound Egress" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeWidth=1.5;strokeColor=#248814;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="vpc" source="priv" target="nat">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="e6" value="Terraform" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#24292E;" edge="1" parent="1" source="gh" target="aws">
