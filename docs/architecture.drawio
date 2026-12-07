@@ -23,7 +23,7 @@
           <mxGeometry x="365" y="45" width="50" height="50" as="geometry"/>
         </mxCell>
         <mxCell id="priv" value="Private App Subnets (10.0.11.0/24 | 10.0.12.0/24)" style="rounded=1;fillColor=#E6F2FA;strokeColor=#147EBA;verticalAlign=top;fontStyle=1;fontColor=#0E5A8A;" vertex="1" parent="vpc">
-          <mxGeometry x="30" y="255" width="520" height="155" as="geometry"/>
+          <mxGeometry x="30" y="265" width="520" height="150" as="geometry"/>
         </mxCell>
         <mxCell id="ecs1" value="ECS Fargate (AZ-a)" style="shape=mxgraph.aws4.fargate;fillColor=#ED7100;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="priv">
           <mxGeometry x="105" y="50" width="50" height="50" as="geometry"/>
@@ -32,7 +32,7 @@
           <mxGeometry x="305" y="50" width="50" height="50" as="geometry"/>
         </mxCell>
         <mxCell id="iso" value="Isolated DB Subnets (10.0.21.0/24 | 10.0.22.0/24)" style="rounded=1;fillColor=#FDECEC;strokeColor=#D13212;verticalAlign=top;fontStyle=1;fontColor=#9E2209;" vertex="1" parent="vpc">
-          <mxGeometry x="30" y="450" width="520" height="155" as="geometry"/>
+          <mxGeometry x="30" y="455" width="520" height="150" as="geometry"/>
         </mxCell>
         <mxCell id="rds1" value="RDS PostgreSQL (Primary)" style="shape=mxgraph.aws4.rds_postgresql_instance;fillColor=#C925D1;strokeColor=#ffffff;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="iso">
           <mxGeometry x="105" y="45" width="50" height="50" as="geometry"/>
@@ -70,7 +70,7 @@
         <mxCell id="e4" value="5432" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#D13212;" edge="1" parent="vpc" source="ecs1" target="rds1">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e5" value="Egress" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#248814;" edge="1" parent="vpc" source="ecs2" target="nat">
+        <mxCell id="e5" value="Outbound Egress (AZ-a &amp; AZ-b)" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeWidth=1.5;strokeColor=#248814;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="vpc" source="priv" target="nat">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="e6" value="Terraform" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#24292E;" edge="1" parent="1" source="gh" target="aws">
