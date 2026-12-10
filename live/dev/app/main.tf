@@ -46,3 +46,11 @@ module "app" {
 output "alb_url" {
   value = module.app.alb_dns_name
 }
+
+output "ecs_cluster_name" {
+  value = module.app.ecs_cluster_name
+}
+
+output "ecs_service_name" {
+  value = module.app.ecs_service_name
+}
