@@ -149,7 +149,3 @@ End-to-end verification screenshots of the provisioned AWS resources (VPC Multi-
 
 ---
 
-## Author
-
-**Domon Nebie** — *AWS Certified Solutions Architect – Associate (SAA-C03)*
-* GitHub: [@dnebie](https://github.com/dnebie)
