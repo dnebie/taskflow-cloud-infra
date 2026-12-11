@@ -41,10 +41,10 @@ resource "aws_cloudwatch_dashboard" "main" {
         width  = 12
         height = 6
         properties = {
-          title   = "ECS Fargate - Utilisation CPU & Memoire (${var.environment})"
-          region  = var.aws_region
-          stat    = "Average"
-          period  = 60
+          title  = "ECS Fargate - Utilisation CPU & Memoire (${var.environment})"
+          region = var.aws_region
+          stat   = "Average"
+          period = 60
           metrics = [
             ["AWS/ECS", "CPUUtilization", "ClusterName", var.ecs_cluster_name, "ServiceName", var.ecs_service_name],
             ["AWS/ECS", "MemoryUtilization", "ClusterName", var.ecs_cluster_name, "ServiceName", var.ecs_service_name]
@@ -58,10 +58,10 @@ resource "aws_cloudwatch_dashboard" "main" {
         width  = 12
         height = 6
         properties = {
-          title   = "RDS PostgreSQL - CPU & Connexions actives (${var.environment})"
-          region  = var.aws_region
-          stat    = "Average"
-          period  = 60
+          title  = "RDS PostgreSQL - CPU & Connexions actives (${var.environment})"
+          region = var.aws_region
+          stat   = "Average"
+          period = 60
           metrics = [
             ["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", "taskflow-${var.environment}-db"],
             ["AWS/RDS", "DatabaseConnections", "DBInstanceIdentifier", "taskflow-${var.environment}-db"]

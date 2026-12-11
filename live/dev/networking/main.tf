@@ -1,10 +1,10 @@
 terraform {
   backend "s3" {
-    bucket         = "taskflow-tf-state-96dc12eb"
-    key            = "env-dev/networking/terraform.tfstate"
-    region         = "eu-north-1"
+    bucket       = "taskflow-tf-state-96dc12eb"
+    key          = "env-dev/networking/terraform.tfstate"
+    region       = "eu-north-1"
     use_lockfile = true
-    encrypt        = true
+    encrypt      = true
   }
 }
 
